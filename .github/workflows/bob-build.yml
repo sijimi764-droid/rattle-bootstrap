@@ -53,18 +53,19 @@ jobs:
           gh run download "${{ inputs.bootstrap_run_id }}" \
             --repo "${{ github.repository }}" \
             --name rattle-binary --dir dl
-          ls -l dl
+          ls -lR dl
+          # Artifact layout (verified from the real rattle-binary.zip):
+          # dl/rattle/build/rattle + dl/rattle-sha256.txt + dl/bootstrap.log
           # Verify before use: hash mismatch = stop, never run it.
-          cd dl
-          sha256sum rattle
-          grep -q '^f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0 ' <(sha256sum rattle) \
+          sha256sum dl/rattle/build/rattle
+          grep -q '^f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0 ' <(sha256sum dl/rattle/build/rattle) \
             || { echo "HASH MISMATCH - refusing to use this binary"; exit 1; }
           echo "HASH MATCH"
 
       - name: Place rattle binary and link third_party/rattle
         run: |
           mkdir -p rattle-tree/rattle/build
-          install -m 755 dl/rattle rattle-tree/rattle/build/rattle
+          install -m 755 dl/rattle/build/rattle rattle-tree/rattle/build/rattle
           mkdir -p bob/third_party
           ln -s "$GITHUB_WORKSPACE/rattle-tree" bob/third_party/rattle
           ls -l bob/third_party/rattle/rattle/build/rattle
