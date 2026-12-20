@@ -29,3 +29,8 @@ checkout at `rattle/build/rattle`, symlinks it as bob's
 `bazel build //:bob`. The built binary is uploaded as `bob-binary`;
 the log is uploaded even on failure. If this OOMs or fails, the log is
 the deliverable.
+
+## For other AIs
+
+See [AI_GUIDE.md](AI_GUIDE.md) — where to look, how to build and run,
+verification hashes, and the current state of the motion-engine work.
